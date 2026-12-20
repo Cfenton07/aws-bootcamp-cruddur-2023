@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="750" viewBox="0 0 1460 750" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#545B64"/></marker></defs>
+<rect x="0" y="0" width="1460" height="750" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="30" y="36" style="font-family:Helvetica,Arial,sans-serif;font-size:22px;font-weight:bold" fill="#232F3E" text-anchor="start">Cruddur on AWS: architecture</text>
+<rect x="30" y="232" width="135" height="66" rx="10" fill="#ffffff" stroke="#232F3E" stroke-width="2"/>
+<rect x="30" y="240" width="6" height="50" rx="3" fill="#232F3E"/>
+<text x="100.5" y="261.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Users</text>
+<text x="100.5" y="280.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">web browser</text>
+<rect x="30" y="620" width="135" height="62" rx="10" fill="#ffffff" stroke="#4D7A0F" stroke-width="2"/>
+<rect x="30" y="628" width="6" height="46" rx="3" fill="#4D7A0F"/>
+<text x="100.5" y="647.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Kiro on WSL</text>
+<text x="100.5" y="666.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">specs I run and verify</text>
+<rect x="190" y="60" width="1250" height="670" rx="10" fill="none" stroke="#232F3E" stroke-width="2"/>
+<text x="205" y="80" style="font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:bold" fill="#232F3E" text-anchor="start">AWS Cloud  ·  us-east-1</text>
+<rect x="215" y="92" width="170" height="58" rx="10" fill="#ffffff" stroke="#8C4FFF" stroke-width="2"/>
+<rect x="215" y="100" width="6" height="42" rx="3" fill="#8C4FFF"/>
+<text x="303.0" y="117.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Route 53</text>
+<text x="303.0" y="136.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">fentoncruddur.com</text>
+<rect x="405" y="92" width="170" height="58" rx="10" fill="#ffffff" stroke="#DD344C" stroke-width="2"/>
+<rect x="405" y="100" width="6" height="42" rx="3" fill="#DD344C"/>
+<text x="493.0" y="117.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Amazon Cognito</text>
+<text x="493.0" y="136.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">user sign-in</text>
+<rect x="595" y="92" width="175" height="58" rx="10" fill="#ffffff" stroke="#DD344C" stroke-width="2"/>
+<rect x="595" y="100" width="6" height="42" rx="3" fill="#DD344C"/>
+<text x="685.5" y="117.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Secrets Manager</text>
+<text x="685.5" y="136.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">RDS-managed DB password</text>
+<rect x="790" y="92" width="165" height="58" rx="10" fill="#ffffff" stroke="#ED7100" stroke-width="2"/>
+<rect x="790" y="100" width="6" height="42" rx="3" fill="#ED7100"/>
+<text x="875.5" y="117.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Amazon ECR</text>
+<text x="875.5" y="136.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">container images</text>
+<rect x="215" y="172" width="740" height="400" rx="10" fill="none" stroke="#8C4FFF" stroke-width="2"/>
+<text x="230" y="192" style="font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:bold" fill="#8C4FFF" text-anchor="start">VPC  ·  CrdNet stack  ·  3 Availability Zones</text>
+<rect x="235" y="202" width="700" height="110" rx="6" fill="#F4F8EA" stroke="#7AA116" stroke-width="1.2"/>
+<text x="247" y="220" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold" fill="#4D7A0F" text-anchor="start">Public subnets (3)</text>
+<rect x="260" y="232" width="280" height="66" rx="10" fill="#ffffff" stroke="#8C4FFF" stroke-width="2"/>
+<rect x="260" y="240" width="6" height="50" rx="3" fill="#8C4FFF"/>
+<text x="403.0" y="261.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Application Load Balancer</text>
+<text x="403.0" y="280.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">HTTPS 443  ·  HTTP 80 redirects</text>
+<rect x="705" y="232" width="210" height="66" rx="10" fill="#ffffff" stroke="#8C4FFF" stroke-width="2"/>
+<rect x="705" y="240" width="6" height="50" rx="3" fill="#8C4FFF"/>
+<text x="813.0" y="261.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">NAT Gateway</text>
+<text x="813.0" y="280.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">outbound internet for tasks</text>
+<rect x="235" y="330" width="700" height="228" rx="6" fill="#EAF3FA" stroke="#147EBA" stroke-width="1.2"/>
+<text x="247" y="348" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold" fill="#147EBA" text-anchor="start">Private subnets (3)</text>
+<rect x="255" y="358" width="430" height="180" rx="10" fill="none" stroke="#ED7100" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="268" y="528" style="font-family:Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:bold" fill="#ED7100" text-anchor="start">ECS Fargate cluster  ·  CrdCluster</text>
+<rect x="275" y="395" width="180" height="70" rx="10" fill="#ffffff" stroke="#ED7100" stroke-width="2"/>
+<rect x="275" y="403" width="6" height="54" rx="3" fill="#ED7100"/>
+<text x="368.0" y="426.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Frontend service</text>
+<text x="368.0" y="445.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">React  ·  CrdFrontend</text>
+<rect x="485" y="395" width="180" height="70" rx="10" fill="#ffffff" stroke="#ED7100" stroke-width="2"/>
+<rect x="485" y="403" width="6" height="54" rx="3" fill="#ED7100"/>
+<text x="578.0" y="426.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Backend service</text>
+<text x="578.0" y="445.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">Flask + gunicorn  ·  CrdService</text>
+<rect x="485" y="478" width="180" height="40" rx="8" fill="#ffffff" stroke="#E7157B" stroke-width="1.4"/>
+<text x="575" y="503" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">X-Ray daemon sidecar</text>
+<rect x="720" y="395" width="195" height="70" rx="10" fill="#ffffff" stroke="#3B48CC" stroke-width="2"/>
+<rect x="720" y="403" width="6" height="54" rx="3" fill="#3B48CC"/>
+<text x="820.5" y="426.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Amazon RDS</text>
+<text x="820.5" y="445.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">PostgreSQL  ·  CrdDb</text>
+<rect x="975" y="232" width="185" height="62" rx="10" fill="#ffffff" stroke="#3B48CC" stroke-width="2"/>
+<rect x="975" y="240" width="6" height="46" rx="3" fill="#3B48CC"/>
+<text x="1070.5" y="259.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Amazon DynamoDB</text>
+<text x="1070.5" y="278.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">direct messages</text>
+<rect x="975" y="332" width="185" height="62" rx="10" fill="#ffffff" stroke="#ED7100" stroke-width="2"/>
+<rect x="975" y="340" width="6" height="46" rx="3" fill="#ED7100"/>
+<text x="1070.5" y="359.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">AWS Lambda</text>
+<text x="1070.5" y="378.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">DynamoDB Streams processor</text>
+<rect x="975" y="440" width="185" height="62" rx="10" fill="#ffffff" stroke="#E7157B" stroke-width="2"/>
+<rect x="975" y="448" width="6" height="46" rx="3" fill="#E7157B"/>
+<text x="1070.5" y="467.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">CloudWatch + X-Ray</text>
+<text x="1070.5" y="486.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">logs and traces</text>
+<text x="525" y="612" style="font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:bold" fill="#232F3E" text-anchor="start">Delivery and infrastructure as code</text>
+<rect x="215" y="620" width="280" height="62" rx="10" fill="#ffffff" stroke="#4D7A0F" stroke-width="2"/>
+<rect x="215" y="628" width="6" height="46" rx="3" fill="#4D7A0F"/>
+<text x="358.0" y="647.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Build scripts + ECR</text>
+<text x="358.0" y="666.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">images pinned by digest</text>
+<rect x="525" y="620" width="430" height="62" rx="10" fill="#ffffff" stroke="#4D7A0F" stroke-width="2"/>
+<rect x="525" y="628" width="6" height="46" rx="3" fill="#4D7A0F"/>
+<text x="743.0" y="647.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">AWS CloudFormation</text>
+<text x="743.0" y="666.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">6 stacks: CrdNet, CrdCluster, CrdDb, CrdService, CrdFrontend, CrdAuth</text>
+<text x="740" y="705" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#545B64" text-anchor="middle">change sets reviewed before they run  ·  bin/smoke-test checks 12 paths after each deploy</text>
+<polyline points="97,232 97,121 213,121" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="88" y="180" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle" transform="rotate(-90 88 180)">DNS</text>
+<polyline points="165,265 258,265" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="212" y="258" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle">HTTPS</text>
+<polyline points="365,298 365,393" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="372" y="325" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="start">web</text>
+<polyline points="520,298 520,393" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="527" y="325" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="start">api</text>
+<polyline points="560,395 560,152" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="553" y="272" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle" transform="rotate(-90 553 272)">verify tokens</text>
+<polyline points="625,395 625,152" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="618" y="272" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle" transform="rotate(-90 618 272)">DB secret</text>
+<polyline points="665,430 718,430" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="691" y="423" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle">SQL</text>
+<polyline points="650,395 650,320 945,320 945,263 973,263" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="800" y="314" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle">messages</text>
+<polyline points="1067,294 1067,330" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="1100" y="316" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle">stream</text>
+<polyline points="665,512 1067,512 1067,504" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="830" y="506" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle">traces</text>
+<polyline points="165,651 213,651" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="355,620 355,540" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)" stroke-dasharray="5,4"/>
+<text x="363" y="603" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="start">reviewed change set</text>
+<rect x="975" y="92" width="185" height="58" rx="10" fill="#ffffff" stroke="#ED7100" stroke-width="2"/>
+<rect x="975" y="100" width="6" height="42" rx="3" fill="#ED7100"/>
+<text x="1070.5" y="117.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Signup Lambda</text>
+<text x="1070.5" y="136.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">CrdAuth  ·  adds user to RDS</text>
+<polyline points="490,92 490,74 1067,74 1067,90" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="780" y="69" style="font-family:Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:normal" fill="#232F3E" text-anchor="middle">signup trigger</text>
+<rect x="1185" y="172" width="240" height="400" rx="10" fill="none" stroke="#ED7100" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="1197" y="192" style="font-family:Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:bold" fill="#ED7100" text-anchor="start">Profile photos (serverless)</text>
+<rect x="1200" y="210" width="210" height="62" rx="10" fill="#ffffff" stroke="#8C4FFF" stroke-width="2"/>
+<rect x="1200" y="218" width="6" height="46" rx="3" fill="#8C4FFF"/>
+<text x="1308.0" y="237.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">API Gateway</text>
+<text x="1308.0" y="256.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">Lambda authorizer checks JWT</text>
+<rect x="1200" y="300" width="210" height="62" rx="10" fill="#ffffff" stroke="#ED7100" stroke-width="2"/>
+<rect x="1200" y="308" width="6" height="46" rx="3" fill="#ED7100"/>
+<text x="1308.0" y="327.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Upload Lambda</text>
+<text x="1308.0" y="346.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">returns presigned S3 URL</text>
+<rect x="1200" y="390" width="210" height="62" rx="10" fill="#ffffff" stroke="#3B48CC" stroke-width="2"/>
+<rect x="1200" y="398" width="6" height="46" rx="3" fill="#3B48CC"/>
+<text x="1308.0" y="417.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">S3 + resize Lambda</text>
+<text x="1308.0" y="436.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">built with CDK</text>
+<rect x="1200" y="480" width="210" height="62" rx="10" fill="#ffffff" stroke="#8C4FFF" stroke-width="2"/>
+<rect x="1200" y="488" width="6" height="46" rx="3" fill="#8C4FFF"/>
+<text x="1308.0" y="507.0" style="font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold" fill="#232F3E" text-anchor="middle">Amazon CloudFront</text>
+<text x="1308.0" y="526.0" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal" fill="#545B64" text-anchor="middle">serves profile photos</text>
+<polyline points="1305,272 1305,298" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="1305,362 1305,388" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="1305,452 1305,478" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#ah)"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplMDllOWI0MC1iMGViLTQzZWItYmI2My1jNTBlNGFiYTBjMDcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaG6YbyfhQE4Bm3yTmcb69ZgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3OWViMTRkZC1kYjYwLTRlMjMtODlkYi1hYzI1N2E1MzQ3OTRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNohmwLdA/vlJkoxPyiUZDUtQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggL4VhnWQjqMtu5sFNdZ1h82HsXmfxWBQPnqJ2bzerfVikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLqTCbYhALvnSIUpm0e6gfAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHRmInzTZOmm6E2DXFk5hw/b1yY58T/YN5m8yINJAl9IZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GURMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmUwOWU5YjQwLWIwZWItNDNlYi1iYjYzLWM1MGU0YWJhMGMwNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIyNWJmYTZiLWI0MmEtNGFhNi1hNjhiLTM0MWY5Nzg4ZjVjMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAvhWGdZCOoy27mwU11nWHzYexeZ/FYFA+eonZvN6t9WKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggHhqrD6jNMMmtCKYvvqqqmeTOhlxdQ1dx7lwGiHJTrpmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOJmGenCkpqVNb1tIniXZT3KmyadEjy0U+DA43YVirEh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQF3INCDITwW8cLpOCdMMU3lMknG8ecYaQ+6Xt/mcFib5SUHJE495rYtJ4gVMDMUSVfc+cs4EA29MwZJ/dThwAHI=</c2pa:manifest></metadata></svg>
