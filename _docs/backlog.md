@@ -5,6 +5,23 @@
 
 ---
 
+## Releases H to K (planned 2026-12-30)
+
+Each has a spec in `_docs/specs/claude-spec-release-<letter>.json`.
+
+| Release | What | Closes |
+| --- | --- | --- |
+| H | Posts disappear when their lifespan ends; Repost and More hidden; empty-feed message | 1.3 (part), 2.7 (part) |
+| I | Phone and tablet layout | 1.4 |
+| J | Search, a page for each post, Share | 1.3 (rest), 2.3 |
+| K | Real notifications for replies and likes | 2.4 |
+
+**Next, not started:** "Catch me up" AI summary (Amazon Bedrock), then an "Ask Cruddur" agent once there is enough activity.
+
+**Decision needed:** expired posts are hidden, not deleted. Decide whether to delete them for good after a grace period, since the join box says "We'll forget it".
+
+---
+
 ## Tier 1 — Blocks closed beta
 
 ### 1.1 Reply persistence (P0)

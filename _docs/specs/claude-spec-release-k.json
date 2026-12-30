@@ -1,0 +1,39 @@
+{
+  "spec": "claude-spec-release-k.json",
+  "rev": 1,
+  "date": "2026-12-30",
+  "title": "Release K: real notifications for replies and likes",
+  "why": "The page always said 'No notifications yet' and the API returned bootcamp demo data (backlog 2.4).",
+  "design": [
+    "Notifications are DERIVED from activities and likes, not stored, so there is nothing to back-fill or keep in step",
+    "One migration adds a small table, notification_reads: one row per user with the time they last opened the page",
+    "A separate table, not a column on users, so the signup Lambda and existing queries are untouched",
+    "GET /api/notifications (signed in only) lists the newest 50 with an unread flag; GET /api/notifications/unread_count feeds the badge; POST /api/notifications/read marks them read",
+    "Your own likes and replies never notify you"
+  ],
+  "scope": [
+    "migration 17800000000000004 and schema.sql",
+    "backend notifications service, SQL and routes",
+    "frontend NotificationsFeedPage and nav badge"
+  ],
+  "must_not": [
+    "run AWS CLI commands or change AWS resources",
+    "merge to main or push to prod",
+    "change files outside scope",
+    "edit the build scripts changed on kiro-dev (Phase 0)"
+  ],
+  "acceptance": [
+    "A reply or like appears for the author, unread, and the badge counts it",
+    "Opening the page clears the badge",
+    "Signed-out callers get 401; nobody can read another user's notifications",
+    "Migration runs, rolls back and re-runs cleanly"
+  ],
+  "c_after_merge": [
+    "Build and push new images, pin their digests in config.toml, deploy through reviewed change sets",
+    "Run bin/db/migrate in the backend container before relying on the page",
+    "Run bin/smoke-test"
+  ],
+  "notes": [
+    "reply notifications follow the thread root: replies attach to the root post, so the root's author is the one notified"
+  ]
+}

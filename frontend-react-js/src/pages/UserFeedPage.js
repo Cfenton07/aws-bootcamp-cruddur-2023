@@ -15,6 +15,7 @@ import { checkAuth, getAccessToken } from '../components/lib/CheckAuth';
 
 export default function UserFeedPage() {
   const [activities, setActivities] = React.useState([]);
+  const [loaded, setLoaded] = React.useState(false);
   const [profile, setProfile] = React.useState({});
   const [popped, setPopped] = React.useState(false);
   const [poppedProfile, setPoppedProfile] = React.useState(false);
@@ -51,6 +52,7 @@ export default function UserFeedPage() {
         console.log('PROFILE DATA:', resJson);
         setProfile(resJson.profile);
         setActivities(resJson.profile.activities);
+        setLoaded(true);
       } else {
         console.log(res)
       }
@@ -78,6 +80,7 @@ export default function UserFeedPage() {
   React.useEffect(()=>{
     setProfile({});
     setActivities([]);
+    setLoaded(false);
     loadData();
   }, [params.handle])
 
@@ -106,6 +109,7 @@ export default function UserFeedPage() {
             setReplyActivity={setReplyActivity}
             setPopped={setPoppedReply}
             activities={activities}
+            emptyText={loaded ? 'No active cruds.' : null}
           />
         </div>
       </div>

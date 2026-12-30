@@ -21,5 +21,7 @@ FROM (
 ) week
 JOIN public.activities ON activities.uuid = week.activity_uuid
 LEFT JOIN public.users ON users.uuid = activities.user_uuid
+-- Release H: never show an expired post in the sidebar.
+WHERE (activities.expires_at IS NULL OR activities.expires_at > LOCALTIMESTAMP)
 ORDER BY week.week_likes DESC, week.last_liked_at DESC
 LIMIT 4

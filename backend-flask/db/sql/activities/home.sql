@@ -4,7 +4,14 @@ SELECT
   users.handle,
   users.cognito_user_id,
   activities.message,
-  activities.replies_count,
+  -- Counted live, not read from activities.replies_count, so "View N more
+  -- replies" never offers replies that have expired.
+  (
+    SELECT COUNT(*)
+    FROM public.activities c
+    WHERE c.reply_to_activity_uuid = activities.uuid
+      AND (c.expires_at IS NULL OR c.expires_at > LOCALTIMESTAMP)
+  ) AS replies_count,
   activities.reposts_count,
   activities.likes_count,
   EXISTS (
@@ -59,9 +66,13 @@ LEFT JOIN LATERAL (
     FROM public.activities replies
     LEFT JOIN public.users reply_users ON reply_users.uuid = replies.user_uuid
     WHERE replies.reply_to_activity_uuid = activities.uuid
+      AND (replies.expires_at IS NULL OR replies.expires_at > LOCALTIMESTAMP)
     ORDER BY replies.created_at ASC
     LIMIT 3
   ) t
 ) r ON true
 WHERE activities.reply_to_activity_uuid IS NULL
+  -- Release H: a post disappears once its lifespan is over. NULL = no expiry.
+  -- LOCALTIMESTAMP because expires_at is a TIMESTAMP without time zone.
+  AND (activities.expires_at IS NULL OR activities.expires_at > LOCALTIMESTAMP)
 ORDER BY activities.created_at DESC

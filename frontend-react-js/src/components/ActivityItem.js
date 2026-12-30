@@ -3,7 +3,6 @@ import { useState } from 'react';
 
 import ActivityContent  from '../components/ActivityContent';
 import ActivityActionReply  from '../components/ActivityActionReply';
-import ActivityActionRepost  from '../components/ActivityActionRepost';
 import ActivityActionLike  from '../components/ActivityActionLike';
 import ActivityActionShare  from '../components/ActivityActionShare';
 import { getAccessToken } from './lib/CheckAuth';
@@ -82,7 +81,6 @@ export default function ActivityItem(props) {
       <ActivityContent activity={props.activity} />
       <div className="activity_actions">
         <ActivityActionReply setReplyActivity={props.setReplyActivity} activity={replyTarget} setPopped={props.setPopped} activity_uuid={replyTarget.uuid} count={props.activity.replies_count}/>
-        {!isReply && <ActivityActionRepost activity_uuid={props.activity.uuid} count={props.activity.reposts_count}/>}
         <ActivityActionLike activity_uuid={props.activity.uuid} count={props.activity.likes_count} liked={props.activity.liked_by_me}/>
         {!isReply && <ActivityActionShare activity_uuid={props.activity.uuid} />}
       </div>

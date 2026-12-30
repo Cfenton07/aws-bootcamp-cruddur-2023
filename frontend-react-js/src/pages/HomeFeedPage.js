@@ -13,6 +13,7 @@ import { checkAuth, getAccessToken } from '../components/lib/CheckAuth';
 
 export default function HomeFeedPage() {
   const [activities, setActivities] = React.useState([]);
+  const [loaded, setLoaded] = React.useState(false);
   const [popped, setPopped] = React.useState(false);
   const [poppedReply, setPoppedReply] = React.useState(false);
   const [replyActivity, setReplyActivity] = React.useState({});
@@ -41,6 +42,7 @@ const loadData = async () => {
       const resJson = await res.json();
       if (res.status === 200) {
         setActivities(resJson)
+        setLoaded(true)
       } else {
         console.log(res);
       }
@@ -94,6 +96,7 @@ const loadData = async () => {
           setReplyActivity={setReplyActivity} 
           setPopped={setPoppedReply} 
           activities={activities} 
+          emptyText={loaded ? 'No cruds right now. Posts disappear when their time is up, so be the first to say something!' : null}
         >
           {/* Compose form renders below the sticky Home banner (backlog #45). */}
           <ActivityForm

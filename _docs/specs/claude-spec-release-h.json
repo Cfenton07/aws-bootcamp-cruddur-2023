@@ -1,0 +1,42 @@
+{
+  "spec": "claude-spec-release-h.json",
+  "rev": 1,
+  "date": "2026-12-30",
+  "title": "Release H: posts disappear when their lifespan ends; hide the dead Repost and More controls",
+  "why": "People pick a lifespan of 1 hour to 30 days and the join box says 'We'll forget it', but no query ever read expires_at. Only the countdown label went away.",
+  "design": [
+    "Every public read filters on expires_at IS NULL OR expires_at > LOCALTIMESTAMP: home, replies, trending, profile",
+    "Expired posts cannot be liked; a reply needs both its target and the thread root to be live (replyable.sql)",
+    "replies_count on the home feed is counted live so 'View N more replies' stays honest",
+    "'Replying to' previews are blank once the parent expires",
+    "Posts are HIDDEN, not deleted. Permanent deletion is a separate decision (see backlog)",
+    "Repost and More are removed from the screen; the Repost component file stays",
+    "Feeds show a short message when empty, because old pilot posts have all expired"
+  ],
+  "scope": [
+    "backend-flask/db/sql",
+    "backend-flask/services/create_reply.py",
+    "backend-flask/tests",
+    "frontend ActivityFeed, ActivityItem, DesktopNavigation, HomeFeedPage, UserFeedPage"
+  ],
+  "must_not": [
+    "run AWS CLI commands or change AWS resources",
+    "merge to main or push to prod",
+    "change files outside scope",
+    "edit the build scripts changed on kiro-dev (Phase 0)"
+  ],
+  "acceptance": [
+    "Expired posts are absent from home, replies, trending and profile",
+    "A post made with ttl=1-hour is visible, then gone after 61 minutes",
+    "Liking or replying to an expired post returns 404",
+    "Live posts behave as before"
+  ],
+  "c_after_merge": [
+    "Build and push new images, pin their digests in config.toml, deploy through reviewed change sets",
+    "Run bin/smoke-test",
+    "Both images change; no migration"
+  ],
+  "notes": [
+    "Existing pilot posts (30-day maximum) will vanish from view on deploy. They stay in the database."
+  ]
+}
