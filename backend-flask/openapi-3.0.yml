@@ -157,22 +157,48 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Message'
-  /api/activities/notifications:
+  /api/notifications:
     get:
-      description: 'Return a feed of activity for all of those that I follow'
+      description: "The caller's 50 newest notifications (replies and likes). Needs a bearer token."
       tags:
-      - activities
-      parameters: []
+        - activities
       responses:
         '200':
-          description: Returns an arry of activities
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Activity'
-
+          description: Returns an array of notifications, newest first
+        '401':
+          description: Not signed in
+  /api/notifications/unread_count:
+    get:
+      description: 'How many notifications are unread. Needs a bearer token.'
+      tags:
+        - activities
+      responses:
+        '200':
+          description: Returns unread_count
+        '401':
+          description: Not signed in
+  /api/notifications/read:
+    post:
+      description: 'Mark notifications up to a time as read. Needs a bearer token.'
+      tags:
+        - activities
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                until:
+                  type: string
+                  description: created_at of the newest notification shown
+      responses:
+        '200':
+          description: Marked as read
+        '401':
+          description: Not signed in
+        '422':
+          description: The time is missing or not valid
 components:
   schemas:
     Activity:

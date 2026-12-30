@@ -179,6 +179,11 @@ body::before {
     padding: 0;
   }
 
+  nav .nav_badge {
+    top: 8px;
+    left: calc(50% + 2px);
+  }
+
   nav button.post {
     position: absolute;
     right: 16px;

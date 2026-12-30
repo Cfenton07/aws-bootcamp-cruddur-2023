@@ -1,11 +1,43 @@
 import './DesktopNavigation.css';
+import { useEffect, useState } from 'react';
+import process from 'process';
 import { Link } from 'react-router-dom';
 import {ReactComponent as Logo} from './svg/logo.svg';
 import DesktopNavigationLink from '../components/DesktopNavigationLink';
 import CrudButton from '../components/CrudButton';
 import ProfileInfo from '../components/ProfileInfo';
+import { getAccessToken } from './lib/CheckAuth';
 
 export default function DesktopNavigation(props) {
+  // Unread notifications for the badge (Release K). Refreshed whenever a page
+  // opens. A failure only means no badge.
+  const [unread, setUnread] = useState(0);
+  const signedIn = Boolean(props.user);
+  const onNotifications = props.active === 'notifications';
+
+  useEffect(() => {
+    // The notifications page itself shows and clears them, so no badge there.
+    if (!signedIn || onNotifications) {
+      setUnread(0);
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const accessToken = await getAccessToken();
+        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/notifications/unread_count`, {
+          headers: { 'Authorization': `Bearer ${accessToken}` }
+        });
+        if (res.ok && !cancelled) {
+          setUnread((await res.json()).unread_count);
+        }
+      } catch (err) {
+        console.log('unread count failed', err);
+      }
+    };
+    load();
+    return () => { cancelled = true; };
+  }, [signedIn, onNotifications]);
 
   let button;
   let profile;
@@ -20,6 +52,7 @@ export default function DesktopNavigation(props) {
       url="/notifications" 
       name="Notifications" 
       handle="notifications" 
+      badge={unread}
       active={props.active} />;
     messagesLink = <DesktopNavigationLink 
       url="/messages"

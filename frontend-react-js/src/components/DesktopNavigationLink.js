@@ -45,6 +45,8 @@ export default function DesktopNavigationLink(props) {
     <Link to={props.url} className={classes()} href="#">
       {icon()}
       <span>{props.name}</span>
+      {props.badge > 0 &&
+        <div className='nav_badge' aria-label={`${props.badge} unread`}>{props.badge > 9 ? '9+' : props.badge}</div>}
     </Link>
   );
 }

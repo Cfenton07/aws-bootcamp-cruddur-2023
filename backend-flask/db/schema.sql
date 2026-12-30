@@ -4,6 +4,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 -- forcefully drop our tables if they already exist
 -- likes first: it references users and activities.
 DROP TABLE IF EXISTS public.likes;
+DROP TABLE IF EXISTS public.notification_reads;
 DROP TABLE IF EXISTS public.users cascade;
 DROP TABLE IF EXISTS public.activities;
 
@@ -40,6 +41,13 @@ CREATE TABLE public.likes (
   PRIMARY KEY (user_uuid, activity_uuid)
 );
 
+-- When each user last read their notifications (Release K). Notifications are
+-- derived from activities and likes, not stored.
+CREATE TABLE public.notification_reads (
+  user_uuid UUID PRIMARY KEY REFERENCES public.users(uuid) ON DELETE CASCADE,
+  last_read_at TIMESTAMP NOT NULL
+);
+
 -- Migration tracking table — DO NOT DROP this table
 -- It persists across schema reloads to track which migrations have run
 CREATE TABLE IF NOT EXISTS public.schema_information (
@@ -49,10 +57,10 @@ CREATE TABLE IF NOT EXISTS public.schema_information (
 
 -- This file creates the tables in their CURRENT shape: every migration up to
 -- and including the prefix below is already folded in (users.bio, uuid
--- reply_to_activity_uuid, likes table, unique users.cognito_user_id). Loading it must therefore RESET the stamp to that
+-- reply_to_activity_uuid, likes table, unique users.cognito_user_id, notification_reads). Loading it must therefore RESET the stamp to that
 -- prefix. Otherwise bin/db/migrate would re-run folded migrations and fail
 -- ("column bio already exists"), or a stale stamp would skip real ones.
 -- When you add a migration: fold it in here AND bump this value.
 INSERT INTO public.schema_information (id, last_successful_run)
-VALUES (1, '17800000000000003')
+VALUES (1, '17800000000000004')
 ON CONFLICT (id) DO UPDATE SET last_successful_run = EXCLUDED.last_successful_run;

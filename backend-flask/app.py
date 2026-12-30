@@ -11,7 +11,7 @@ import os
 # ============================================================
 # All business logic services for handling different types of activities
 from services.home_activities import *
-from services.notifications_activities import *
+from services.notifications import *
 from services.user_activities import *
 from services.create_activity import *
 from services.create_reply import *
@@ -400,12 +400,36 @@ def data_home():
 # ============================================================
 # API ENDPOINTS - NOTIFICATIONS
 # ============================================================
-@app.route("/api/activities/notifications", methods=['GET'])
+# Signed in only: a caller sees their own notifications and nobody else's
+# (Release K). GET/POST only, no 'OPTIONS' (see the CORS note above).
+@app.route("/api/notifications", methods=['GET'])
 @xray_recorder.capture('notifications_api_call')  # Track this endpoint in X-Ray
 def data_notifications():
-    """Get notification activities for user"""
-    data = NotificationsActivities.run()
-    return data, 200
+    """The caller's newest replies and likes, each with an unread flag"""
+    cognito_user_id = viewer_id()
+    if cognito_user_id is None:
+        return {'errors': ['not_authenticated']}, 401
+    return Notifications.run(cognito_user_id), 200
+
+@app.route("/api/notifications/unread_count", methods=['GET'])
+def data_notifications_unread_count():
+    """How many are unread, for the badge in the navigation"""
+    cognito_user_id = viewer_id()
+    if cognito_user_id is None:
+        return {'errors': ['not_authenticated']}, 401
+    return {'unread_count': Notifications.unread_count(cognito_user_id)}, 200
+
+@app.route("/api/notifications/read", methods=['POST'])
+def data_notifications_read():
+    """Mark everything up to the given time as read"""
+    cognito_user_id = viewer_id()
+    if cognito_user_id is None:
+        return {'errors': ['not_authenticated']}, 401
+    body = request.get_json(silent=True) or {}
+    model = Notifications.mark_read(cognito_user_id, body.get('until'))
+    if model['errors'] is not None:
+        return {'errors': model['errors']}, 422
+    return model['data'], 200
 
 # ============================================================
 # API ENDPOINTS - USER PROFILE
