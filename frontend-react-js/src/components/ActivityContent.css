@@ -112,3 +112,12 @@
 .activity_content .reply_to a:hover {
   text-decoration: underline;
 }
+
+/* The time is a link to the post's own page (Release J). Same grey as before. */
+.activity_content .activity_times .created_at a.ago {
+  color: inherit;
+  text-decoration: none;
+}
+.activity_content .activity_times .created_at a.ago:hover {
+  text-decoration: underline;
+}

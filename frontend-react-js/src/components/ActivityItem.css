@@ -115,3 +115,10 @@
   color: rgb(255,99,99);
   font-size: 14px;
 }
+
+/* "Link copied" next to the share icon (Release J). */
+.activity_item .activity_actions .share_note {
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  white-space: nowrap;
+}

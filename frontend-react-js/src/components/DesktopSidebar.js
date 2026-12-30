@@ -67,7 +67,8 @@ export default function DesktopSidebar(props) {
 
   return (
     <section>
-      <Search />
+      {/* The search page has its own box. */}
+      {!props.hideSearch && <Search />}
       {trending}
       {suggested}
       {join}

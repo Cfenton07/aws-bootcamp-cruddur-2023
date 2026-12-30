@@ -127,7 +127,8 @@ export default function ActivityContent(props) {
           </Link>{/* activity_identity */}
           <div className='activity_times'>
             <div className="created_at" title={props.activity.created_at}>
-              <span className='ago'>{timeAgo(props.activity.created_at)}</span> 
+              {/* The time links to the post's own page (Release J). */}
+              <Link className='ago' to={`/post/`+props.activity.uuid}>{timeAgo(props.activity.created_at)}</Link>
             </div>
             {expires_at}
           </div>{/* activity_times */}

@@ -1,24 +1,36 @@
-from datetime import datetime, timedelta, timezone
+import uuid as uuid_lib
+
+from lib.db import db
+from services.activity_replies import ActivityReplies
+
 
 class ShowActivity:
-    @staticmethod
-    def run(activity_uuid):
-        print(f'🔍 DEBUG: ShowActivity called with UUID: {activity_uuid}')
-        
-        now = datetime.now(timezone.utc).astimezone()
-        results = [{
-            'uuid': '68f126b0-1ceb-4a33-88be-d90fa7109eee',
-            'handle': 'Chris Fenton',
-            'message': 'Cloud is the future!',
-            'created_at': (now - timedelta(days=2)).isoformat(),
-            'expires_at': (now + timedelta(days=5)).isoformat(),
-            'replies': {
-                'uuid': '26e12864-1c26-5c3a-9658-97a10f8fea67',
-                'handle': 'Worf',
-                'message': 'This post has no honor, always go with proprietary tech in the cloud! Down with open source',
-                'created_at': (now - timedelta(days=2)).isoformat()
-            }
-        }]
-        
-        print(f'🔍 DEBUG: Returning {len(results)} activities')
-        return results
+  """One post with all its replies (Release J). Replaces a bootcamp mock."""
+
+  @staticmethod
+  def run(activity_uuid, cognito_user_id=None):
+    model = {
+      'errors': None,
+      'data': None
+    }
+
+    # A mistyped link is "not found" to the visitor, not a server error.
+    try:
+      uuid_lib.UUID(activity_uuid)
+    except ValueError:
+      model['errors'] = ['activity_not_found']
+      return model
+
+    activity = db.query_object_json(db.template('activities', 'show'), {
+      'activity_uuid': activity_uuid,
+      'cognito_user_id': cognito_user_id
+    })
+    # query_object_json returns the string "{}" when there is no row.
+    if not isinstance(activity, dict):
+      model['errors'] = ['activity_not_found']
+      return model
+
+    replies = ActivityReplies.run(activity['uuid'], cognito_user_id=cognito_user_id)
+    activity['replies'] = replies['data']
+    model['data'] = activity
+    return model

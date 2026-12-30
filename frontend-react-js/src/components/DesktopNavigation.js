@@ -55,6 +55,13 @@ export default function DesktopNavigation(props) {
         name="Home"
         handle="home"
         active={props.active} />
+      {/* Small screens only: on desktop the search box is in the sidebar. */}
+      <div className='nav_search'>
+        <DesktopNavigationLink url="/search"
+          name="Search"
+          handle="search"
+          active={props.active} />
+      </div>
       {notificationsLink}
       {messagesLink}
       {peopleLink}
