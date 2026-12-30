@@ -1,0 +1,18 @@
+/* Search page (Release J). People rows reuse PeoplePage.css. */
+.search_page_box {
+  padding: 16px;
+}
+
+.search_heading,
+.search_posts .activity_feed_heading {
+  margin: 0;
+  padding: 16px;
+  border-bottom: solid 1px rgb(58,63,78);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.content .people_list.search_people {
+  padding-bottom: 16px;
+}

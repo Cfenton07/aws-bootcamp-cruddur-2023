@@ -20,28 +20,37 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Activity'
-  /api/activities/search:
+  /api/search:
     get:
-      description: 'Return a feed of activity based on a search term'
+      description: 'People and posts matching a search term. Expired posts are never returned.'
       tags:
         - activities
       parameters:
         - name: term
           in: query
-          description: Search term used for full text search
+          description: Text to look for, up to 100 characters
           required: true
           schema:
             type: string
             example: "#100DaysOfCloud"
       responses:
         '200':
-          description: Returns an array of activities"
+          description: Matching people (up to 10) and posts (up to 50)
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Activity'
+                type: object
+                properties:
+                  people:
+                    type: array
+                    items:
+                      type: object
+                  activities:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Activity'
+        '422':
+          description: The term is blank or too long
   /api/activities:
     post:
       description: Create a new activitiy eg. Creating a Crud

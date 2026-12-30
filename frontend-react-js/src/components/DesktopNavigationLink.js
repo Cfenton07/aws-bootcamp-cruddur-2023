@@ -3,6 +3,7 @@ import {ReactComponent as HomeIcon} from './svg/home.svg';
 import {ReactComponent as NotificationsIcon} from './svg/notifications.svg';
 import {ReactComponent as ProfileIcon} from './svg/profile.svg';
 import {ReactComponent as PeopleIcon} from './svg/people.svg';
+import {ReactComponent as SearchIcon} from './svg/search.svg';
 import {ReactComponent as MoreIcon} from './svg/more.svg';
 import {ReactComponent as MessagesIcon} from './svg/messages.svg';
 
@@ -29,6 +30,8 @@ export default function DesktopNavigationLink(props) {
       case 'more':
         return <MoreIcon className='icon' />
         break;
+      case 'search':
+        return <SearchIcon className='icon' />
       case 'messages':
         return <MessagesIcon className='icon' />
         break;

@@ -19,7 +19,7 @@ from services.activity_replies import *
 from services.activity_like import *
 from services.activities_trending import *
 from services.users_suggested import *
-from services.search_activities import *
+from services.search import *
 from services.message_groups import *
 from services.messages import *
 from services.create_message import *
@@ -433,11 +433,18 @@ def data_handle(handle):
 # ============================================================
 # API ENDPOINTS - SEARCH
 # ============================================================
-@app.route("/api/activities/search", methods=['GET'])
+def viewer_id():
+    """cognito_user_id of the caller on a public route, or None when signed out."""
+    try:
+        return cognito_jwt_token.verify(extract_access_token(request.headers))['sub']
+    except TokenVerifyError as e:
+        app.logger.debug(f'anonymous ({e})')
+        return None
+
+@app.route("/api/search", methods=['GET'])
 def data_search():
-    """Search activities by term"""
-    term = request.args.get('term')
-    model = SearchActivities.run(term)
+    """Search people and posts by term (Release J). Public, like the feed."""
+    model = Search.run(request.args.get('term'), cognito_user_id=viewer_id())
     if model['errors'] is not None:
         return model['errors'], 422
     else:
@@ -504,8 +511,11 @@ def data_activities():
 @app.route("/api/activities/<string:activity_uuid>", methods=['GET'])
 def data_show_activity(activity_uuid):
     """Get a single activity by UUID"""
-    data = ShowActivity.run(activity_uuid=activity_uuid)
-    return data, 200
+    # Public route, so a shared link opens for signed-out visitors too.
+    model = ShowActivity.run(activity_uuid, cognito_user_id=viewer_id())
+    if model['errors'] is not None:
+        return {'errors': model['errors']}, 404
+    return model['data'], 200
 
 @app.route("/api/activities/<string:activity_uuid>/replies", methods=['GET'])
 def data_activity_replies(activity_uuid):

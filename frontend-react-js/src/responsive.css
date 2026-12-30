@@ -12,6 +12,7 @@
 /* Sign-in links for signed-out visitors. On desktop they are in the sidebar. */
 /* .messages_back and .message_to are for phones; elsewhere the list is visible. */
 .nav_auth,
+.nav_search,
 .messages_back,
 .message_to {
   display: none;
@@ -71,6 +72,10 @@ body::before {
   .profile-info .profile-desc,
   .profile-info .icon {
     display: none;
+  }
+
+  .nav_search {
+    display: block;
   }
 
   .nav_auth {
@@ -165,10 +170,10 @@ body::before {
     display: none;
   }
 
-  /* 48px is a comfortable size for a fingertip. */
+  /* At least 44px wide, a comfortable size for a fingertip. */
   nav a.primary {
     justify-content: center;
-    min-width: 48px;
+    min-width: 44px;
     height: 56px;
     margin: 0;
     padding: 0;

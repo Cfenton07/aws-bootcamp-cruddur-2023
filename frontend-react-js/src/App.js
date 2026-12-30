@@ -3,6 +3,8 @@ import './App.css';
 import HomeFeedPage from './pages/HomeFeedPage';
 import NotificationsFeedPage from './pages/NotificationsFeedPage';
 import PeoplePage from './pages/PeoplePage';
+import SearchPage from './pages/SearchPage';
+import PostPage from './pages/PostPage';
 import UserFeedPage from './pages/UserFeedPage';
 import SignupPage from './pages/SignupPage';
 import SigninPage from './pages/SigninPage';
@@ -52,6 +54,14 @@ const router = createBrowserRouter([
   {
     path: "/people",
     element: <PeoplePage />
+  },
+  {
+    path: "/search",
+    element: <SearchPage />
+  },
+  {
+    path: "/post/:uuid",
+    element: <PostPage />
   },
   {
     path: "/@:handle",
