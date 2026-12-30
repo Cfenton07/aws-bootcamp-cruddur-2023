@@ -46,7 +46,7 @@ class CreateReply:
       model['errors'] = ['invalid_activity_uuid']
       return model
 
-    sql = db.template('activities', 'exists')
+    sql = db.template('activities', 'replyable')
     if not db.query_value(sql, {'activity_uuid': activity_uuid}):
       model['errors'] = ['activity_not_found']
       return model

@@ -48,10 +48,6 @@ export default function DesktopNavigation(props) {
       {messagesLink}
       {peopleLink}
       {profileLink}
-      <DesktopNavigationLink url="/#" 
-        name="More" 
-        handle="more"
-        active={props.active} />
       {button}
       {profile}
     </nav>

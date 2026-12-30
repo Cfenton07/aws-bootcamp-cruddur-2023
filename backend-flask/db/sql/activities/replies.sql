@@ -21,6 +21,10 @@ SELECT
   replies.created_at
 FROM public.activities replies
 LEFT JOIN public.users reply_users ON reply_users.uuid = replies.user_uuid
+JOIN public.activities root ON root.uuid = replies.reply_to_activity_uuid
 WHERE replies.reply_to_activity_uuid = %(activity_uuid)s::uuid
+  -- Release H: an expired post takes its thread with it.
+  AND (root.expires_at IS NULL OR root.expires_at > LOCALTIMESTAMP)
+  AND (replies.expires_at IS NULL OR replies.expires_at > LOCALTIMESTAMP)
 ORDER BY replies.created_at ASC
 LIMIT 100

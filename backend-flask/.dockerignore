@@ -5,3 +5,5 @@
 .pytest_cache
 .env
 .env.*
+# Tests are run from the repo, never in the container (Release H).
+tests

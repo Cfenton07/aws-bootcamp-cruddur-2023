@@ -1,0 +1,38 @@
+{
+  "spec": "claude-spec-release-j.json",
+  "rev": 1,
+  "date": "2026-12-30",
+  "title": "Release J: working search, a page for each post, and Share",
+  "why": "The search box did nothing and its API returned one invented post. Share only logged to the console. A post had no address of its own to share.",
+  "design": [
+    "GET /api/search?term= returns { people, activities }. Case-insensitive substring match; % and _ are escaped so they match literally",
+    "The mock GET /api/activities/search is removed",
+    "GET /api/activities/<uuid> returns the real post with its replies, or 404",
+    "New pages: /search?q= and /post/<uuid>",
+    "Share uses the phone's share sheet when there is one, otherwise copies the link",
+    "Trending entries open the post instead of the author's profile"
+  ],
+  "scope": [
+    "backend search and show_activity services and SQL",
+    "frontend Search, share action, TrendItem, new pages"
+  ],
+  "must_not": [
+    "run AWS CLI commands or change AWS resources",
+    "merge to main or push to prod",
+    "change files outside scope",
+    "edit the build scripts changed on kiro-dev (Phase 0)"
+  ],
+  "acceptance": [
+    "Search finds people by handle or name and posts by text, never expired posts",
+    "A shared link opens for signed-out visitors",
+    "An expired or unknown link shows a friendly message"
+  ],
+  "c_after_merge": [
+    "Build and push new images, pin their digests in config.toml, deploy through reviewed change sets",
+    "Run bin/smoke-test",
+    "Both images change; no migration"
+  ],
+  "notes": [
+    "ILIKE scans the table. Fine at this size; add a pg_trgm index if posts reach the tens of thousands."
+  ]
+}

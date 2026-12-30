@@ -53,3 +53,11 @@
 .popup_form_wrap {
   z-index: 1000;
 }
+
+/* Shown when a feed has no posts (Release H). */
+.activity_feed_empty {
+  padding: 32px 16px;
+  color: rgba(255,255,255,0.6);
+  font-size: 16px;
+  text-align: center;
+}
