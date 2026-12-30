@@ -55,3 +55,26 @@ nav button.post {
   text-align: center;
   margin-top: 24px;
 }
+
+
+/* Unread count on Notifications (Release K). Sits on the icon's corner, so it
+   looks the same with labels (desktop) and without (phone, tablet). */
+nav a.primary {
+  position: relative;
+}
+
+nav .nav_badge {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgb(149,0,255);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}

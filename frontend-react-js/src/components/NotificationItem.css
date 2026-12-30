@@ -1,0 +1,60 @@
+.notification_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: solid 1px rgb(31,36,49);
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.notification_item:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.notification_item.unread {
+  background: rgba(149,0,255,0.12);
+}
+
+.notification_item .profile-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.notification_item .profile-avatar img {
+  width: 40px;
+  height: 40px;
+}
+
+.notification_text {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+/* Two lines at most; the full text is one tap away. */
+.notification_message {
+  margin-top: 4px;
+  color: rgba(255,255,255,0.6);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notification_new {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(149,0,255);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notification_time {
+  flex-shrink: 0;
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+}
