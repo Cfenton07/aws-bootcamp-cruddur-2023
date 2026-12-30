@@ -1,4 +1,5 @@
 import './DesktopNavigation.css';
+import { Link } from 'react-router-dom';
 import {ReactComponent as Logo} from './svg/logo.svg';
 import DesktopNavigationLink from '../components/DesktopNavigationLink';
 import CrudButton from '../components/CrudButton';
@@ -37,6 +38,16 @@ export default function DesktopNavigation(props) {
       active={props.active} />
   }
 
+  // The sidebar holds the only Join and Sign In links, and small screens hide
+  // it. responsive.css shows these there instead (Release I).
+  let authLinks;
+  if (!props.user) {
+    authLinks = <div className='nav_auth'>
+                  <Link className='join_link' to='/signup'>Join</Link>
+                  <Link to='/signin'>Sign In</Link>
+                </div>;
+  }
+
   return (
     <nav>
       <Logo className='logo' />
@@ -48,6 +59,7 @@ export default function DesktopNavigation(props) {
       {messagesLink}
       {peopleLink}
       {profileLink}
+      {authLinks}
       {button}
       {profile}
     </nav>

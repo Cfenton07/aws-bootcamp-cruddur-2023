@@ -59,7 +59,7 @@ export default function MessageGroupsPage() {
   }, [])
 
   return (
-    <article>
+    <article className='messages_list_page'>
       <DesktopNavigation user={user} active={'messages'} setPopped={setPopped} handleSignOut={handleSignOut} />
       <section className='message_groups'>
         <MessageGroupFeed message_groups={messageGroups} />

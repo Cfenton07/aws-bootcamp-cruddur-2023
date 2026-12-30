@@ -11,6 +11,8 @@ import MessageGroupsPage from './pages/MessageGroupsPage';
 import MessageGroupNewPage from './pages/MessageGroupNewPage';
 import MessageGroupPage from './pages/MessageGroupPage';
 import ConfirmationPage from './pages/ConfirmationPage';
+// Keep after the page imports: it overrides their CSS on small screens.
+import './responsive.css';
 import React from 'react';
 import {
   createBrowserRouter,

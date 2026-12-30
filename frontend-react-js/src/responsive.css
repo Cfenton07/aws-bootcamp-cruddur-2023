@@ -1,0 +1,346 @@
+/* Phone and tablet layout (Release I, backlog 1.4).
+
+   Imported LAST in App.js so these rules win over the component CSS files,
+   which hold the desktop layout and are not edited here.
+
+     over 1100px   desktop: nav, feed, sidebar
+     701-1100px    tablet: icon-only nav, feed, no sidebar
+     up to 700px   phone: one column with a bottom nav bar */
+
+/* ---------- All sizes ---------- */
+
+/* Sign-in links for signed-out visitors. On desktop they are in the sidebar. */
+/* .messages_back and .message_to are for phones; elsewhere the list is visible. */
+.nav_auth,
+.messages_back,
+.message_to {
+  display: none;
+}
+
+/* The decorative glow sits above the page, so it must not catch clicks. */
+body::before {
+  pointer-events: none;
+}
+
+/* A very long word wraps instead of being cut off. */
+.activity_content .message,
+.message_item .message,
+.profile_heading .bio {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Tablet and phone ---------- */
+
+@media (max-width: 1100px) {
+  /* The messages list is also a <section>, so leave that one alone. */
+  article > section:not(.message_groups) {
+    display: none;
+  }
+
+  .content {
+    flex: 0 1 600px;
+    min-width: 0;
+  }
+
+  nav {
+    flex-shrink: 0;
+    width: 88px;
+    padding-right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Hidden from view but still read out by screen readers. */
+  nav a.primary span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  nav button.post {
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .profile-info .profile-desc,
+  .profile-info .icon {
+    display: none;
+  }
+
+  .nav_auth {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .nav_auth a {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav_auth a.join_link {
+    background: rgb(149,0,255);
+    border-radius: 999px;
+    padding: 10px 16px;
+  }
+
+  section.message_groups {
+    width: 300px;
+    flex-shrink: 1;
+  }
+
+  /* Sign-in, sign-up, confirm and recover pages */
+  article.signin-article .signin-info,
+  article.signup-article .signup-info {
+    display: none;
+  }
+
+  article.signin-article .signin-wrapper,
+  article.signup-article .signup-wrapper {
+    width: 100%;
+    overflow-y: auto;
+  }
+
+  article.recover-article .recover-wrapper,
+  article.confirm-article .recover-wrapper {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 700px) {
+  body::before {
+    display: none;
+  }
+
+  /* dvh follows the browser's address bar as it slides in and out. */
+  html, body, #root, main {
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  /* Only the main pages have a nav; the sign-in pages keep their own layout. */
+  article:has(> nav) {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  article > .content,
+  article > .content.messages,
+  article > section.message_groups {
+    order: 1;
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    border-right: none;
+  }
+
+  article > nav {
+    order: 2;
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    padding: 0 4px env(safe-area-inset-bottom);
+    background: #121212;
+    border-top: solid 1px rgb(58,63,78);
+    position: relative;
+    z-index: 20;
+  }
+
+  nav .logo {
+    display: none;
+  }
+
+  /* 48px is a comfortable size for a fingertip. */
+  nav a.primary {
+    justify-content: center;
+    min-width: 48px;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav button.post {
+    position: absolute;
+    right: 16px;
+    bottom: calc(100% + 16px);
+    margin: 0;
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.6);
+  }
+
+  .nav_auth {
+    flex-direction: row;
+    gap: 16px;
+    margin: 0;
+  }
+
+  .profile-info {
+    margin: 0;
+    padding: 6px;
+  }
+
+  .profile-info .profile-avatar,
+  .profile-info .profile-avatar img,
+  .profile-info .profile-avatar:has(.avatar-fallback) {
+    width: 32px;
+    height: 32px;
+  }
+
+  .profile-dialog {
+    right: 0;
+    bottom: 56px;
+  }
+
+  /* Room for the last post to scroll clear of the Crud button. */
+  .activity_feed,
+  .people_list {
+    padding-bottom: 88px;
+  }
+
+  .activity_feed .activity_feed {
+    padding-bottom: 0;
+  }
+
+  /* Banners take less height so more posts fit. */
+  .activity_feed_heading {
+    padding-bottom: 32px;
+  }
+
+  /* Posts: smaller avatars and thread indents leave more room for text. */
+  .activity_item {
+    padding: 12px;
+  }
+
+  .activity_content_wrap .activity_avatar,
+  .activity_avatar img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .activity_item .activity_actions {
+    padding-left: 48px;
+    padding-top: 8px;
+  }
+
+  .activity_item .replies {
+    margin-left: 21px;
+  }
+
+  .activity_item.reply {
+    padding-left: 14px;
+  }
+
+  .activity_item.reply .activity_content_wrap .activity_avatar,
+  .activity_item.reply .activity_avatar img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .activity_item.reply .activity_actions {
+    padding-left: 36px;
+  }
+
+  .activity_item .replies_toggle,
+  .activity_item .replies_error {
+    margin-left: 37px;
+  }
+
+  /* Popups */
+  .popup_form_wrap {
+    padding: 12px;
+  }
+
+  .popup_form {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  /* Profile */
+  .profile_heading .banner {
+    height: 130px;
+  }
+
+  .profile_heading .avatar {
+    bottom: -48px;
+  }
+
+  .profile_heading .avatar img,
+  .profile_heading .avatar .profile-avatar:has(.avatar-fallback) {
+    width: 96px;
+    height: 96px;
+  }
+
+  .profile_heading .avatar .avatar-fallback {
+    font-size: 40px;
+  }
+
+  .profile_heading .info {
+    padding-top: 56px;
+  }
+
+  /* Messages: one pane at a time. The list and a conversation are separate
+     addresses already, so each page simply hides the other pane. */
+  article.messages_list_page > .content {
+    display: none;
+  }
+
+  article.conversation_page > section.message_groups,
+  article.conversation_page nav button.post,
+  article.messages_list_page nav button.post {
+    display: none;
+  }
+
+  .messages_back {
+    display: block;
+    flex-shrink: 0;
+    padding: 14px 16px;
+    color: rgb(176,102,255);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: solid 1px rgb(58,63,78);
+  }
+
+  .message_to {
+    display: block;
+    padding: 12px 16px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Sign-in, sign-up, confirm and recover pages */
+  article.signin-article .signin-wrapper,
+  article.signup-article .signup-wrapper {
+    padding-top: 32px;
+  }
+
+  article.signin-article form,
+  article.signup-article form,
+  article.recover-article form,
+  article.confirm-article form {
+    padding: 0 24px 32px;
+  }
+
+  article.recover-article form,
+  article.confirm-article form {
+    padding-top: 32px;
+  }
+}

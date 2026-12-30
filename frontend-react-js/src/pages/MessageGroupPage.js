@@ -1,6 +1,6 @@
 import './MessageGroupPage.css';
 import React from "react";
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 import DesktopNavigation  from '../components/DesktopNavigation';
 import MessageGroupFeed from '../components/MessageGroupFeed';
@@ -107,12 +107,14 @@ export default function MessageGroupPage() {
   }, [params.message_group_uuid]);
 
   return (
-    <article>
-      <DesktopNavigation user={user} active={'home'} setPopped={setPopped} handleSignOut={handleSignOut} />
+    <article className='conversation_page'>
+      <DesktopNavigation user={user} active={'messages'} setPopped={setPopped} handleSignOut={handleSignOut} />
       <section className='message_groups'>
         <MessageGroupFeed message_groups={messageGroups} />
       </section>
       <div className='content messages'>
+        {/* Shown on phones only, where the list is a separate screen. */}
+        <Link className='messages_back' to='/messages'>{'\u2039 All messages'}</Link>
         <MessagesFeed messages={messages} />
         <MessagesForm setMessages={setMessages} />
       </div>
